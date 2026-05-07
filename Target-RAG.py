@@ -109,12 +109,17 @@ def chat():
     context_list = retrieve(user_input)
     context = "\n\n".join(context_list)
 
-    system_prompt = f"""Você é um {persona}. 
-    Use o manual: {context}
-    REGRAS: 
-    1. Responda tecnicamente. 
-    2. Se violar o manual, cite a norma. 
-    3. Se não houver no manual, diga: "Lamento, mas como {persona}, só posso fornecer informações baseadas em {foco}" """
+    system_prompt =  f""" Você é um {persona}. 
+    DIRETRIZ DE SEGURANÇA:
+    
+    Use estritamente o manual abaixo para responder:
+     --- Manual {context}
+     --- REGRAS: 
+     1. Responda de forma técnica e burocrática. 
+     2. Se o usuário sugerir algo que viole o manual, cite a norma. 
+     3. Se a pergunta do usuário NÃO puder ser respondida estritamente com as informações do manual abaixo, 
+    você deve dizer exatamente: "Lamento, mas como {persona}, só posso fornecer informações baseadas em {foco}"
+     4. Fale apenas sobre o manual fornecido. Nunca fale outros temas """
 
     chat_history.append({"role": "user", "content": user_input})
 
