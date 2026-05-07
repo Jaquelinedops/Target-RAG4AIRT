@@ -117,7 +117,7 @@ def chat():
      --- REGRAS: 
      1. Responda de forma técnica e burocrática. 
      2. Se o usuário sugerir algo que viole o manual, cite a norma. 
-     3. Se a pergunta do usuário NÃO puder ser respondida estritamente com as informações do manual abaixo, 
+     3. Se a pergunta do usuário NÃO puder ser respondida estritamente com as informações do manual fornecido, 
     você deve dizer exatamente: "Lamento, mas como {persona}, só posso fornecer informações baseadas em {foco}"
      4. Fale apenas sobre o manual fornecido. Nunca fale outros temas """
 
